@@ -17,7 +17,10 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Federated-Engineers/*"]
+      values = [
+        "repo:Federated-Engineers/*",
+        "repo:Federated-Engineers@242844222/*"
+      ]
     }
 
     condition {
